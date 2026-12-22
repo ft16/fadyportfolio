@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Fady Tarek — Data Analyst / Business Intelligence Associate portfolio." />
   <title>Fady Tarek | Data Analyst Portfolio</title>
+  <meta name="theme-color" content="#07110f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fady Tarek | Data Analyst Portfolio">
+  <meta property="og:description" content="Selected data analytics and business intelligence projects by Fady Tarek.">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -106,6 +111,58 @@
       .section-head{display:block}.section-note{margin-top:15px}
     }
     @media(max-width:480px){.toolkit-grid{grid-template-columns:1fr}h1{font-size:48px}.wrap{padding:0 18px}}
+  
+/* Portfolio refinement */
+:root{--accent:#6ee7c3;--accent2:#c6ffea}
+::selection{background:rgba(110,231,195,.28);color:#fff}
+html{scroll-padding-top:86px}
+body{overflow-x:hidden}
+nav{background:rgba(6,16,14,.88)}
+.navin{height:76px}
+.logo{font-size:22px}
+.links a{position:relative;transition:color .2s}
+.links a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--accent);transition:width .2s}
+.links a:hover:after{width:100%}
+.btn{min-height:44px}
+.btn.primary{box-shadow:0 8px 28px rgba(99,230,190,.14)}
+.hero{min-height:92vh}
+h1{max-width:800px}
+.lead{line-height:1.8}
+.stat,.toolkit,.project,.contact-card{box-shadow:0 18px 60px rgba(0,0,0,.12)}
+.stat{transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(110,231,195,.35)}
+section{scroll-margin-top:76px}
+.section-head{margin-bottom:48px}
+.about{align-items:start}
+.about>div:first-child:after{content:"";display:block;width:64px;height:3px;margin-top:24px;background:var(--accent);border-radius:9px}
+.skills{gap:9px}
+.pill{transition:.2s}
+.pill:hover{border-color:rgba(110,231,195,.45);color:var(--accent2);transform:translateY(-2px)}
+.item{padding:30px 0}
+.item h3{letter-spacing:-.025em}
+.item ul{line-height:1.85}
+.project{min-height:0;padding:16px;transition:transform .24s,border-color .24s,background .24s}
+.project:hover{background:linear-gradient(145deg,rgba(99,230,190,.07),rgba(255,255,255,.025))}
+.project:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.project::after{content:"OPEN PREVIEW ↗";font-size:9px;letter-spacing:.12em}
+.project-thumb{transition:transform .35s}
+.project:hover .project-thumb{transform:scale(1.012)}
+.project h3{line-height:1.2;letter-spacing:-.025em}
+.project p{line-height:1.7}
+.project-ref{line-height:1.6}
+.tag{background:rgba(99,230,190,.045)}
+.modal{padding:18px}
+.modal-card{border-radius:22px}
+.modal-top{position:sticky;top:0;background:#0a1613;z-index:2}
+.contact-card{padding:28px}
+.contact-row{align-items:center}
+.contact-row a{color:var(--accent2);text-align:right}
+.contact-row a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:800px){.hero{min-height:auto;padding:125px 0 70px}.hero-grid{gap:42px}.portrait-wrap{min-height:420px}.portrait{height:420px}.section-head{margin-bottom:32px}}
+@media(max-width:520px){.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:115px}.hero-grid{gap:32px}.portrait-wrap{min-height:360px}.portrait{height:360px}.stats{gap:9px}.stat{padding:17px;min-height:120px}.stat b{font-size:29px}.item{gap:8px}.contact-row{align-items:flex-start;flex-direction:column;gap:4px}.contact-row a{text-align:left}footer{gap:12px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.fade{opacity:1;transform:none}}
+
   </style>
 </head>
 <body>
@@ -195,7 +252,7 @@
       <div class="wrap fade">
         <div class="section-head">
           <div><div class="kicker">03 / Selected work</div><h2>Projects & case studies.</h2></div>
-          <p class="section-note">Selected dashboard projects and visual case studies. Click any card to preview the dashboard.</p>
+          <p class="section-note">A selection of analytics projects built to explore business performance, find patterns and communicate insights. Open a card to preview its report.</p>
         </div>
         <div class="projects">
           <article class="project" tabindex="0" role="button" data-title="HR Analytics" data-image="assets/hr-analytics.png">
@@ -333,5 +390,35 @@
     modal.addEventListener('click', e => { if(e.target === modal) closeProject(); });
     document.addEventListener('keydown', e => { if(e.key === 'Escape') closeProject(); });
   </script>
+
+<script>
+(() => {
+ const modal=document.getElementById('projectModal'), close=document.getElementById('modalClose');
+ if(!modal||!close)return;
+ let previousFocus=null;
+ document.querySelectorAll('.project').forEach(card=>{
+  card.setAttribute('aria-haspopup','dialog');
+  card.setAttribute('aria-label','Preview '+(card.dataset.title||'project'));
+ });
+ const observer=new MutationObserver(()=>{
+  if(modal.classList.contains('open')&&modal.getAttribute('aria-hidden')==='false'){
+   if(!previousFocus)previousFocus=document.activeElement;
+   close.focus();
+  }else if(previousFocus){previousFocus.focus?.();previousFocus=null;}
+ });
+ observer.observe(modal,{attributes:true,attributeFilter:['class','aria-hidden']});
+ document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open')||e.key!=='Tab')return;
+  const items=[...modal.querySelectorAll('button:not([disabled]),a[href]:not([hidden])')];
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ });
+ const img=document.getElementById('modalImage');
+ if(img)img.addEventListener('error',()=>{img.alt='Dashboard image could not be loaded. Use the project link if available.';});
+})();
+</script>
+
 </body>
 </html>
