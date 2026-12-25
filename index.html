@@ -163,6 +163,19 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:520px){.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:115px}.hero-grid{gap:32px}.portrait-wrap{min-height:360px}.portrait{height:360px}.stats{gap:9px}.stat{padding:17px;min-height:120px}.stat b{font-size:29px}.item{gap:8px}.contact-row{align-items:flex-start;flex-direction:column;gap:4px}.contact-row a{text-align:left}footer{gap:12px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.fade{opacity:1;transform:none}}
 
+
+    [hidden]{display:none!important}
+    .skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .skill-grid article,.case-notes{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:20px}
+    .skill-grid h3,.case-notes h4{font-family:"Space Grotesk",sans-serif;color:var(--accent2)}
+    .skill-grid p,.case-notes li{color:var(--muted);font-size:14px}
+    .case-notes{margin-top:20px}
+    .case-notes h4{font-size:19px;margin:12px 0 6px}
+    .case-notes ul{padding-left:20px}
+    .case-notes li{margin:6px 0}
+    .case-notes small{display:block;color:var(--muted);margin-top:14px}
+    @media(max-width:800px){.skill-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.skill-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -170,7 +183,7 @@ footer{border-top:1px solid var(--line)}
     <div class="wrap navin">
       <a class="logo" href="#home">Fady<span>.</span></a>
       <div class="links">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </div>
       <a class="btn" href="#contact">Let's connect ↗</a>
     </div>
@@ -181,7 +194,7 @@ footer{border-top:1px solid var(--line)}
       <div class="wrap hero-grid">
         <div class="fade">
           <div class="eyebrow">Data Analytics · Business Intelligence</div>
-          <h1>Turning data into <em>clear decisions.</em></h1>
+          <h1>Fady Tarek<br><em>Data Analyst</em></h1>
           <p class="lead">I'm Fady Tarek, a Data Analyst / Business Intelligence Associate based in Cairo. I use SQL, Python, Power BI and Excel to turn raw business data into useful insights.</p>
           <div class="actions">
             <a class="btn primary" href="#projects">View my work ↓</a>
@@ -221,6 +234,19 @@ footer{border-top:1px solid var(--line)}
             <span class="pill">Power BI</span><span class="pill">Advanced Excel</span><span class="pill">Data Trend Analysis</span>
             <span class="pill">Database Systems</span><span class="pill">KPI Modeling</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Toolkit</div><h2>Skills & tools.</h2></div>
+        <p class="section-note">Tools used for querying, analysis, reporting and business intelligence.</p></div>
+        <div class="skill-grid">
+          <article><h3>Data analysis</h3><p>Python · Pandas · NumPy · Trend analysis</p></article>
+          <article><h3>Databases</h3><p>SQL · Database systems · Data modeling</p></article>
+          <article><h3>Business intelligence</h3><p>Power BI · KPI reporting · Dashboard design</p></article>
+          <article><h3>Spreadsheets</h3><p>Advanced Excel · Reporting · Performance analysis</p></article>
         </div>
       </div>
     </section>
@@ -321,6 +347,7 @@ footer{border-top:1px solid var(--line)}
         <div class="page-tabs" id="pageTabs" aria-label="Report pages" hidden></div>
         <h4 class="page-title" id="pageTitle" hidden></h4>
         <img id="modalImage" class="dashboard-shot" src="" alt="Dashboard preview">
+        <section class="case-notes" id="caseNotes" style="padding:20px" aria-label="Case study findings"></section>
         <a id="projectLink" class="project-link" href="" target="_blank" rel="noopener noreferrer" hidden>View full project and PBIX on GitHub ↗</a>
       </div>
     </div>
@@ -358,7 +385,28 @@ footer{border-top:1px solid var(--line)}
       });
     }
 
+
+    const caseStudies = [{"insights": ["The dashboard shows about 1,417 employees, 1,186 active employees and 231 departures, with a 16.3% attrition rate.", "Operations is the largest department at 512 employees. Department size should be considered when comparing departure counts."], "recommendations": ["Compare attrition rates by department and job role using each group's headcount as the denominator.", "Review satisfaction and salary bands alongside exit interviews to identify potential retention actions. Validate patterns before targeting interventions."]}, {"insights": ["The overview reports 176.95M in revenue and 48.56M in profit, with a 27.44% profit margin.", "The perfect-order rate is 75%, leaving roughly one quarter of orders outside that measure."], "recommendations": ["Break down imperfect orders by delay reason, supplier and carrier to locate the largest avoidable losses.", "Review lead times and stock levels for high-volume items before adjusting reorder points or supplier allocations."]}, {"insights": ["The catalogue contains 8,807 titles in the displayed view. The United States leads the country ranking, followed by India.", "The annual title count rises sharply in recent years. The latest year may be incomplete."], "recommendations": ["Compare movie and TV shares by country before selecting markets for further catalogue research.", "Check missing country values and year coverage before interpreting rankings or the latest-year decline."]}, {"insights": ["The 2019 view shows $733.22K in sales, $93.44K in profit and a 12.74% profit margin.", "Sales rose 20.4% and profit rose 14.2% versus 2018. Margin fell from 13.4% to 12.7%.", "The workbook's analysis identifies Q4 as about 38% of sales in both years. West grew 33%, while Central was nearly flat."], "recommendations": ["Review discounts and low-margin products before setting growth targets.", "Prepare inventory and staffing for Q4 demand. Investigate Central's flat performance and compare its product mix with West."]}, {"insights": ["The 2016–2019 overview shows about $2.3M in sales, $286.4K in profit and a 12.5% margin.", "The Products & Returns page shows a 5.9% return rate and 296 returned orders. Tables show losses while copiers contribute positive profit."], "recommendations": ["Investigate loss-making subcategories such as tables using discounts, shipping costs and order-level details.", "Compare return rates by region and shipping mode to identify where process changes warrant testing."]}, {"insights": ["The displayed October 2024 overview shows 287.2 downtime hours across 335 batches, with 56.0% line efficiency.", "Downtime is shown as 43.7% of run time. The report includes 100,000 batches and 150,478 downtime events in its broader model."], "recommendations": ["Prioritize the largest downtime factors for root-cause review and track hours lost after each intervention.", "Compare operator results under similar product and shift conditions. Operator-error labels describe logged causes and do not establish personal fault.", "Use the What-If simulator to estimate potential savings and the planning page to test batch capacity. Treat both as scenario estimates."]}];
+    function renderNotes(card) {
+      const index = [...document.querySelectorAll('.project')].indexOf(card);
+      const note = document.getElementById('caseNotes');
+      const data = caseStudies[index];
+      note.replaceChildren();
+      if (!data) return;
+      for (const [title, values] of [['Key insights', data.insights], ['Recommendations', data.recommendations]]) {
+        const heading = document.createElement('h4');
+        heading.textContent = title;
+        const list = document.createElement('ul');
+        values.forEach(value => { const li = document.createElement('li'); li.textContent = value; list.append(li); });
+        note.append(heading, list);
+      }
+      const caveat = document.createElement('small');
+      caveat.textContent = 'Based on the displayed dashboard. Recommendations are proposed actions and should be validated with source data.';
+      note.append(caveat);
+    }
+
     function openProject(card){
+      renderNotes(card);
       modalTitle.textContent = card.dataset.title;
       projectLink.href = card.dataset.link || '';
       projectLink.hidden = !card.dataset.link;
