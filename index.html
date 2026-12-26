@@ -177,7 +177,14 @@ footer{border-top:1px solid var(--line)}
     @media(max-width:800px){.skill-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:520px){.skill-grid{grid-template-columns:1fr}}
   .repo-link{display:inline-flex;align-self:flex-start;color:var(--accent2);font-weight:700;font-size:13px;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
-  </style>
+  section{transition:background-color .2s,box-shadow .2s}
+body:has(nav .links a[href="#about"]:hover) #about,body:has(nav .links a[href="#about"]:focus-visible) #about{background-color:rgba(99,230,190,.065);box-shadow:inset 4px 0 var(--accent)}
+body:has(nav .links a[href="#skills"]:hover) #skills,body:has(nav .links a[href="#skills"]:focus-visible) #skills{background-color:rgba(99,230,190,.065);box-shadow:inset 4px 0 var(--accent)}
+body:has(nav .links a[href="#experience"]:hover) #experience,body:has(nav .links a[href="#experience"]:focus-visible) #experience{background-color:rgba(99,230,190,.065);box-shadow:inset 4px 0 var(--accent)}
+body:has(nav .links a[href="#projects"]:hover) #projects,body:has(nav .links a[href="#projects"]:focus-visible) #projects{background-color:rgba(99,230,190,.065);box-shadow:inset 4px 0 var(--accent)}
+body:has(nav .links a[href="#contact"]:hover) #contact,body:has(nav .links a[href="#contact"]:focus-visible) #contact{background-color:rgba(99,230,190,.065);box-shadow:inset 4px 0 var(--accent)}
+@media(prefers-reduced-motion:reduce){section{transition:none}}
+</style>
 </head>
 <body>
   <nav>
@@ -231,7 +238,7 @@ footer{border-top:1px solid var(--line)}
         <div>
           <p>I bring a Management Information Systems background with hands-on training in data extraction, querying, data modeling and dashboard development. I combine analytical thinking with business context to turn raw data into clear, actionable insights, with additional exposure to banking workflows.</p>
           <div class="skills">
-            <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">NumPy</span>
+            <span class="pill">SQL</span><span class="pill">Python</span>
             <span class="pill">Power BI</span><span class="pill">Advanced Excel</span><span class="pill">Data Trend Analysis</span>
             <span class="pill">Database Systems</span><span class="pill">KPI Modeling</span>
           </div>
@@ -244,7 +251,7 @@ footer{border-top:1px solid var(--line)}
         <div class="section-head"><div><div class="kicker">Toolkit</div><h2>Skills & tools.</h2></div>
         <p class="section-note">Tools used for querying, analysis, reporting and business intelligence.</p></div>
         <div class="skill-grid">
-          <article><h3>Data analysis</h3><p>Python · Pandas · NumPy · Trend analysis</p></article>
+          <article><h3>Data analysis</h3><p>Python · Trend analysis</p></article>
           <article><h3>Databases</h3><p>SQL · Database systems · Data modeling</p></article>
           <article><h3>Business intelligence</h3><p>Power BI · KPI reporting · Dashboard design</p></article>
           <article><h3>Spreadsheets</h3><p>Advanced Excel · Reporting · Performance analysis</p></article>
